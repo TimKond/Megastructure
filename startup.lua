@@ -29,6 +29,7 @@ local function download_folder(owner, repo, path)
                     fs.makeDir(dir)
                 end
 
+                fs.delete(item.path)
                 local f = fs.open(item.path, "w")
                 f.write(f_response.readAll())
                 f.close()
